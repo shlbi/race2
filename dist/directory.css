@@ -1,0 +1,116 @@
+/* Common race finder, including gallery, calendar tickets and compact dark rows. */
+#discover{position:relative;z-index:2;background:var(--bg);min-height:100svh;border-radius:26px 26px 0 0;box-shadow:0 -12px 32px #0001}
+.inside{width:min(calc(100% - 2*var(--edge)),1460px);padding:calc(var(--nav) + 20px) 0 110px;margin:auto}
+.directoryTop,.tally,footer,.monthTools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font:670 clamp(44px,4.5vw,84px)/1.04 G,sans-serif;letter-spacing:-.066em}
+.directoryTop{margin-bottom:36px}
+.subLink{border-bottom:1px solid;padding-bottom:3px}
+.searchRow{display:flex;align-items:center;gap:9px}
+.query,.dateButton{display:flex;background:var(--alt);border-radius:14px;align-items:center;gap:12px;padding:0 22px;min-height:58px;font-size:16px;font-weight:480}
+.query{flex:1;min-width:0;border:1px solid transparent}
+.query:focus-within{border-color:var(--ink)}
+.query input{width:100%;outline:none;min-width:0}
+#formats{display:flex;gap:8px;overflow:auto;position:relative;margin:20px 0;scrollbar-width:none}
+#formats::-webkit-scrollbar{display:none}
+#formats button{border:1px solid var(--line);border-radius:40px;padding:11px 19px;white-space:nowrap}
+#formats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tally{margin:32px 0 20px;font-size:14px;color:var(--faint)}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 18px}
+article{position:relative;min-width:0}
+.openRace{text-align:left;justify-content:flex-start;width:100%;gap:16px;flex-direction:column;align-items:flex-start}
+.picture{width:100%;aspect-ratio:1.75;overflow:hidden;border-radius:15px;background:var(--alt);flex:none}
+.picture img{transition:transform .52s var(--ease)}
+.openRace:hover img{transform:scale(1.05)}
+.raceInfo{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}
+.raceInfo strong{font-size:clamp(21px,1.66vw,31px);font-weight:570;letter-spacing:-.045em;line-height:1.1}
+.small{color:var(--faint);font-weight:420}
+.when{font-weight:520}
+article .mark{position:absolute;right:12px;top:12px;background:var(--bg);border-color:transparent;width:40px;height:40px}
+#more{text-align:center;margin:45px 0}
+.empty{grid-column:1/-1;padding:60px 10px;display:grid;justify-items:center;gap:21px;text-align:center}
+h3{font-size:22px;font-weight:560;letter-spacing:-.05em}
+footer{border-top:1px solid var(--line);padding-top:30px;margin-top:72px}
+footer div,footer a{font-size:14px;color:var(--faint)}
+footer a,small a{text-decoration:underline;text-underline-offset:2px}
+.deck #tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.deck article{border-radius:16px;overflow:hidden;background:var(--alt);padding:15px}
+.deck .openRace,.pace .openRace{flex-direction:row;align-items:center;padding-right:48px}
+.deck .picture,.pace .picture{width:100px;aspect-ratio:1;border-radius:10px}
+.deck article .mark,.pace article .mark{top:50%;transform:translateY(-50%);background:transparent}
+.stamp{display:flex;flex-direction:column;align-items:center;font-size:14px;min-width:70px;border-right:1px dashed var(--line);padding-right:12px;font-weight:550;color:#c13514}
+.stamp strong{font-size:32px;letter-spacing:-.06em;line-height:1.03;color:var(--ink)}
+.deck .raceInfo strong{font-size:22px}
+.deck .when{display:none}
+.pace #tiles{display:block}
+.pace article{border-top:1px solid var(--line);padding:18px 0}
+.pace .openRace{gap:26px}
+.pace .picture{width:16%;aspect-ratio:1.84}
+.pace .raceInfo strong{font:italic 730 clamp(28px,3vw,60px)/1 A,sans-serif;letter-spacing:-.052em}
+.pace .when{color:#ff8653}
+.locked{overflow:hidden}
+dialog{color:var(--ink);background:var(--bg);border-radius:23px;overflow:auto;overscroll-behavior:contain;max-height:88dvh;max-width:none;width:min(500px,93vw);margin:auto;border:0;padding:0;box-shadow:0 15px 70px #0003;scrollbar-width:none}
+dialog[open]{animation:appear .35s var(--ease)}
+dialog::backdrop{background:#08080980;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.close{position:absolute;right:14px;top:14px;background:var(--bg);width:39px;height:39px;z-index:1}
+.close:hover{background:var(--alt)}
+.sheetBody{padding:30px}
+.photo{height:clamp(140px,28svh,260px)}
+.photo img{object-position:75% 29%}
+dialog h2{font-size:34px;letter-spacing:-.055em;margin:0 23px 20px 0}
+.facts{display:grid;gap:12px}
+.facts>div{display:flex;align-items:center;gap:11px}
+dialog p{color:var(--faint);line-height:1.5;margin-top:18px}
+.detailActions{display:flex;gap:12px;margin:26px 0 17px}
+.detailActions a{flex:1;min-height:48px;padding-inline:12px;gap:10px}
+.saveFull{border-radius:40px;border:1px solid var(--line);padding-inline:20px}
+.saveFull.on svg{fill:currentColor}
+small,small a{font-size:13px;color:var(--faint);display:inline;line-height:1.4}
+.monthTools{padding:10px 0 20px}
+.monthTools label{position:relative;font-size:17px;font-weight:550;display:flex;align-items:center;gap:7px}
+.monthTools select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.monthTools .round{width:38px;height:38px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days span{text-align:center;font-size:14px;color:var(--faint);padding-bottom:8px}
+.days button{position:relative;aspect-ratio:1;border-radius:11px;background:var(--alt);font-size:16px}
+.days button:disabled{background:none}
+.days .activeDate:after{content:"";position:absolute;bottom:10%;width:5px;height:5px;background:var(--accent);border-radius:50%}
+.days .activeDate:hover{background:var(--ink);color:var(--bg)}
+.monthAll{margin-top:22px;width:100%}
+.menuItems{display:grid}
+.menuItems button{justify-content:flex-start;border-top:1px solid var(--line);font-size:19px;padding-block:15px}
+@media(max-width:1040px){
+ #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .deck #tiles{grid-template-columns:100%}
+ .pace .picture{width:23%}
+}
+@media(max-width:680px){
+ .inside{padding-top:calc(var(--nav) + 12px)}
+ .directoryTop{margin-bottom:24px}
+ .directoryTop h2{font-size:37px}
+ .query,.dateButton{min-height:50px;gap:8px;padding-inline:13px}
+ .dateButton span{font-size:13px;max-width:80px}
+ #formats{margin:13px calc(-1 * var(--edge)) 13px 0;padding-right:var(--edge)}
+ #formats button{padding:9px 15px}
+ .tally{margin:19px 0 16px}
+ #tiles{grid-template-columns:100%;gap:26px}
+ .deck article{padding:13px 9px}
+ .deck .picture{display:none}
+ .deck .openRace,.pace .openRace{gap:13px;padding-right:36px}
+ .stamp{min-width:50px;padding-right:9px}
+ .stamp strong{font-size:27px}
+ .deck article .mark,.pace article .mark{right:2px}
+ .deck .raceInfo strong{font-size:19px}
+ .deck .when{display:block;font-size:13px;color:var(--faint)}
+ .pace .raceInfo strong{font-size:22px}
+ .pace .picture{width:21%;aspect-ratio:.8}
+ .pace .when{font-size:13px}
+ .pace .small,.deck .small{font-size:13px}
+ footer{flex-direction:column;gap:18px}
+ dialog{width:100%;margin:auto 0 0;max-height:93dvh;border-radius:22px 22px 0 0}
+ .sheetBody{padding:24px 20px calc(25px + var(--floor))}
+ dialog h2{font-size:29px}
+ .close{right:12px;top:12px}
+ .saveFull{padding-inline:15px}
+ .detailActions a{font-size:14px}
+}
+@media(max-width:370px){.dateButton span{max-width:56px}.query input::placeholder{font-size:14px}}

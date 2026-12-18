@@ -1,0 +1,31 @@
+/* Rush planning utilities share the existing dialog, type and motion settings. */
+.pl-picker{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:520;color:var(--faint)}
+.pl-picker>span{display:flex;align-items:center;position:relative;min-width:0}
+.pl-picker svg{position:absolute;right:12px;pointer-events:none}
+.pl-picker select,.pl-picker input{min-width:0;width:100%;background:var(--alt);border:1px solid var(--line);border-radius:12px;height:48px;padding:0 13px;font:460 16px G,sans-serif;letter-spacing:-.025em;color:var(--ink)}
+.pl-picker select{padding-right:32px;text-overflow:ellipsis;cursor:pointer}
+.pl-match{display:grid;gap:16px}
+.pl-match .major{margin-top:6px}
+.pl-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;font-size:16px;line-height:1.23;overflow-wrap:anywhere}
+.pl-compare strong{font-size:20px;letter-spacing:-.045em;font-weight:620}
+.pl-image{height:105px;border-radius:12px;margin:4px 0 10px;object-position:75% 40%}
+.pl-row{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;color:var(--faint);font-size:14px}
+.pl-compare .ghost{margin-top:10px}
+.pl-world svg[role=img]{width:100%;aspect-ratio:1/.45;border-radius:14px;background:#edece9;margin:16px 0 10px;cursor:crosshair;touch-action:manipulation;overflow:hidden}
+.pl-world circle{fill:#171717;stroke:#fff;cursor:pointer}
+.pl-world circle:hover{fill:var(--accent)}
+.pl-count,.pl-list button{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pl-count{font-size:14px;padding:4px 0 12px}
+.pl-list{position:relative;max-height:31dvh;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.pl-list button{width:100%;border-bottom:1px solid var(--line);padding:12px 6px;text-align:left;font-size:16px;overflow-wrap:anywhere}
+.pl-list button:is(:hover,.pl-current){background:var(--alt)}
+.pl-list button:focus-visible{outline-offset:-3px}
+.pl-list small{display:block;margin-top:3px;font-size:14px;font-weight:430}
+.pl-list time{font-size:14px;flex:none}
+@media(max-width:510px){
+ .pl-compare{gap:9px 12px;font-size:15px}
+ .pl-compare strong{font-size:18px}
+ .pl-image{height:86px}
+ .pl-list button{font-size:15px}
+ .pl-list time{font-size:13px}
+}

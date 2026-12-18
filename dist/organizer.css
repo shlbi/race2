@@ -1,0 +1,18 @@
+/* Rush organizer dialogs use the existing sheet, typography and color tokens. */
+.orgPanel{display:grid;gap:11px;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.orgPanel p{margin:0 0 5px;line-height:1.42}
+.orgPanel .orgForm{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.orgPanel label{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);font-size:14px;font-weight:540}
+.orgPanel input,.orgPanel textarea{min-width:0;width:100%;background:var(--alt);border:1px solid var(--line);border-radius:11px;font:420 16px/1.4 G,sans-serif;letter-spacing:-.022em;color:var(--ink);padding:10px 13px;min-height:45px;resize:vertical}
+.orgPanel input:focus,.orgPanel textarea:focus{outline:none;border-color:var(--ink)}
+.orgPanel .orgLink{min-height:36px;text-decoration:underline;text-underline-offset:3px;justify-self:center}
+.orgPanel .orgDelete{color:#b0301e}
+.orgPanel .orgDanger{background:#b0301e;color:white}
+.orgPanel .orgRow{width:100%;padding:15px 0;text-align:left;border-top:1px solid var(--line);justify-content:space-between;gap:18px;font-size:18px}
+.orgPanel .orgRow small{display:block;font-weight:440;margin-top:3px}
+.orgPanel dl{margin:3px 0 12px}
+.orgPanel dt{font-size:13px;color:var(--faint);padding-top:12px;border-top:1px solid var(--line)}
+.orgPanel dd{margin:3px 0 12px;font-size:17px;white-space:pre-wrap}
+.orgPanel .orgActions{display:flex;gap:10px}
+.orgPanel .orgActions button{padding-inline:10px;flex:1;height:48px;min-height:48px}
+@media(max-width:680px){.orgPanel label{gap:4px}.orgPanel .orgForm{gap:10px}.orgPanel p{font-size:15px}}

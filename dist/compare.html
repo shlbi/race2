@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- WorldEndurance • a side-by-side view of the three mobile starting screens. -->
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><title>WorldEndurance · Compare designs</title>
+<link href="layout.css" rel="stylesheet">
+<style>
+html,body{background:#e8e8e8}
+body{--w:390px;--h:844px;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px}
+main{display:grid;gap:clamp(14px,2vw,38px);grid-template-columns:repeat(3,var(--width))}
+a{display:block;font-size:clamp(20px,2.4vw,34px);font-weight:650;letter-spacing:-.05em}
+a:hover{transform:translateY(-4px)}
+.label{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 5px}
+.try{font:520 14px G;letter-spacing:-.02em;color:#525252}
+.window{width:var(--width);height:var(--height);border-radius:calc(var(--width) * .065);display:block;overflow:hidden;clip-path:inset(0 round calc(var(--width) * .065));position:relative;box-shadow:0 12px 32px #00000010;isolation:isolate;background-size:cover;background-position:right}
+a:nth-child(1) .window{background-image:url(media/tokyo.webp)}
+a:nth-child(2) .window{background-image:url(media/boston.webp);background-position:center}
+a:nth-child(3) .window{background-image:url(media/track.webp);background-position:center}
+iframe{border:0;width:var(--w);height:var(--h);display:block;pointer-events:none;transform-origin:top left;transform:scale(var(--zoom));position:absolute;top:0;left:0}
+@media(max-width:799px){body{padding:24px 0 60px}main{grid-template-columns:var(--width);gap:36px}a{font-size:28px}.label{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main aria-label="Compare designs">
+<a href="./?design=rush"><span class="label">Rush <span class="try">Try Rush</span></span><span class="window"><iframe title="Rush mobile preview" src="./?design=rush&amp;cover=1" tabindex="-1" inert></iframe></span></a>
+<a href="./?design=deck"><span class="label">Deck <span class="try">Try Deck</span></span><span class="window"><iframe title="Deck mobile preview" src="./?design=deck&amp;cover=1" tabindex="-1" inert></iframe></span></a>
+<a href="./?design=pace"><span class="label">Pace <span class="try">Try Pace</span></span><span class="window"><iframe title="Pace mobile preview" src="./?design=pace&amp;cover=1" tabindex="-1" inert allow="autoplay"></iframe></span></a>
+</main>
+<script>
+// Keep the phone typography and crops intact at every comparison scale.
+function fit(){
+ const w=innerWidth<800?Math.min(390,innerWidth*.87):Math.min(390,(innerWidth-52-Math.min(innerWidth*.04,76))/3,Math.max(222,(innerHeight-112)*390/844));
+ const style=document.body.style;
+ style.setProperty('--width',w+'px');style.setProperty('--height',(w*844/390)+'px');style.setProperty('--zoom',w/390)
+}
+fit();window.addEventListener('resize',fit)
+</script></body></html>
